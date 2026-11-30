@@ -14,18 +14,20 @@ else:
     pytesseract.pytesseract.tesseract_cmd = "tesseract"
 
 
+
 def extract_text_from_image(image_path):
-    """
-    Extract text from a food-package image.
-    """
+    os.environ["OMP_THREAD_LIMIT"] = "1"
 
-    image = Image.open(image_path)
-    image = image.convert("RGB")
+    with Image.open(image_path) as image:
+        image.draft("L", (1200, 1200))
+        image.thumbnail((1200, 1200))
+        image = image.convert("L")
 
-    text = pytesseract.image_to_string(
-    image,
-    config="--psm 6"
-)
+        text = pytesseract.image_to_string(
+            image,
+            config="--psm 6",
+            timeout=20
+        )
 
     return text
 
