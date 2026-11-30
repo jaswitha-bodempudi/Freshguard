@@ -823,12 +823,15 @@ def dashboard():
         1 for item in updated_items
         if item["status"] == "FRESH"
     )
+    use_soon = sum(
+    1 for item in updated_items
+    if item["status"] == "USE SOON"
+)
 
     expiring_soon = sum(
-        1 for item in updated_items
-        if item["days_left"] is not None
-        and 0 <= item["days_left"] <= 3
-    )
+    1 for item in updated_items
+    if item["status"] in ("EXPIRING SOON", "EXPIRES TODAY")
+)
 
     expired_items = sum(
         1 for item in updated_items
@@ -897,6 +900,8 @@ def dashboard():
         total_items=total_items,
 
     fresh_items=fresh_items,
+    use_soon=use_soon,
+
 
     expiring_soon=expiring_soon,
 

@@ -606,7 +606,7 @@
     /* ===== INVENTORY SUMMARY CARDS ===== */
     .summary-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 18px;
         margin: 25px 0;
     }
@@ -652,9 +652,13 @@ color: inherit;
         border-top-color: #27834c;
     }
 
-    .summary-soon {
-        border-top-color: #e99a2d;
-    }
+    .summary-use-soon {
+    border-top-color: #d4a017;
+}
+
+.summary-soon {
+    border-top-color: #e99a2d;
+}
 
     .summary-expired {
         border-top-color: #d93643;
@@ -721,37 +725,46 @@ color: inherit;
         
         
         <!-- INVENTORY SUMMARY CARDS -->
-        <section class="summary-grid">
+        
+<section class="summary-grid">
 
-            <a href="{{ url_for('food_list', category='all') }}"
-               class="summary-card summary-total">
-                <div class="summary-icon">🧊</div>
-                <div class="summary-label">Total Food Items</div>
-                <div class="summary-number">{{ total_items }}</div>
-            </a>
+    <a href="{{ url_for('food_list', category='all') }}"
+       class="summary-card summary-total">
+        <div class="summary-icon">🧊</div>
+        <div class="summary-label">Total Food Items</div>
+        <div class="summary-number">{{ total_items }}</div>
+    </a>
 
-            <a href="{{ url_for('food_list', category='fresh') }}"
-               class="summary-card summary-fresh">
-                <div class="summary-icon">🥬</div>
-                <div class="summary-label">Fresh Items</div>
-                <div class="summary-number">{{ fresh_items }}</div>
-            </a>
+    <a href="{{ url_for('food_list', category='fresh') }}"
+       class="summary-card summary-fresh">
+        <div class="summary-icon">🥬</div>
+        <div class="summary-label">Fresh Items</div>
+        <div class="summary-number">{{ fresh_items }}</div>
+    </a>
 
-            <a href="{{ url_for('food_list', category='expiring') }}"
-               class="summary-card summary-soon">
-                <div class="summary-icon">⏳</div>
-                <div class="summary-label">Expiring Soon</div>
-                <div class="summary-number">{{ expiring_soon }}</div>
-            </a>
+    <a href="{{ url_for('dashboard', status='USE SOON') }}"
+       class="summary-card summary-use-soon">
+        <div class="summary-icon">🟡</div>
+        <div class="summary-label">Use Soon</div>
+        <div class="summary-number">{{ use_soon }}</div>
+    </a>
 
-            <a href="{{ url_for('food_list', category='expired') }}"
-               class="summary-card summary-expired">
-                <div class="summary-icon">⚠️</div>
-                <div class="summary-label">Expired Items</div>
-                <div class="summary-number">{{ expired_items }}</div>
-            </a>
+    <a href="{{ url_for('food_list', category='expiring') }}"
+       class="summary-card summary-soon">
+        <div class="summary-icon">⏳</div>
+        <div class="summary-label">Expiring Soon</div>
+        <div class="summary-number">{{ expiring_soon }}</div>
+    </a>
 
-        </section>
+    <a href="{{ url_for('food_list', category='expired') }}"
+       class="summary-card summary-expired">
+        <div class="summary-icon">⚠️</div>
+        <div class="summary-label">Expired Items</div>
+        <div class="summary-number">{{ expired_items }}</div>
+    </a>
+
+</section>
+
 
 
 
