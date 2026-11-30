@@ -24,7 +24,8 @@ def load_freshness_model():
     if model is None:
         checkpoint = torch.load(
             MODEL_PATH,
-            map_location=DEVICE
+            map_location=DEVICE,
+            mmap=True
         )
 
         classes = checkpoint["classes"]
@@ -43,6 +44,7 @@ def load_freshness_model():
         loaded_model.eval()
 
         model = loaded_model
+        del checkpoint
 
 # -----------------------------
 # IMAGE TRANSFORMATION
@@ -73,7 +75,7 @@ def predict_freshness(image_path):
 
     image_tensor = image_tensor.to(DEVICE)
 
-    with torch.no_grad():
+    with torch.inference_mode():
 
         outputs = model(image_tensor)
 

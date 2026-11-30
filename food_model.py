@@ -1,6 +1,6 @@
 import torch
 from torchvision import models
-from torchvision.models import ResNet50_Weights
+from torchvision.models import MobileNet_V3_Small_Weights
 from PIL import Image
 
 
@@ -8,7 +8,7 @@ from PIL import Image
 # LOAD PRETRAINED AI MODEL
 # ==========================================
 
-weights = ResNet50_Weights.DEFAULT
+weights = MobileNet_V3_Small_Weights.DEFAULT
 
 model = None
 preprocess = None
@@ -19,7 +19,7 @@ def load_food_model():
     global model, preprocess, categories
 
     if model is None:
-        model = models.resnet50(weights=weights)
+        model = models.mobilenet_v3_small(weights=weights)
         model.eval()
         preprocess = weights.transforms()
         categories = weights.meta["categories"]
