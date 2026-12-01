@@ -1,13 +1,15 @@
-﻿
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 env/
 .env
+.env.*
 instance/
 *.db
 *.sqlite
 *.sqlite3
 dataset/
 freshness_data/
+static/uploads/
+test_gemini.py
