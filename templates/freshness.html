@@ -277,8 +277,16 @@
             </h2>
 
             <p>
-                Upload an image of a fruit or food item.
-            </p>
+    Upload an image of a fruit or food item.
+</p>
+
+<p style="font-size:13px; color:#666; line-height:1.6;">
+    Food name identification uses Google Gemini.
+    Uploaded images are sent to Google for recognition
+    and may be used to improve Google's products
+    when using the free API.
+    Please avoid uploading personal or sensitive images.
+</p>
 
             <form
                 method="POST"
@@ -405,7 +413,7 @@
     <!-- Detected food name -->
     <input type="hidden"
            name="food_name"
-           value="{{ food_name or '' }}">
+           value="{{ food_name if food_name and food_name not in ['Unknown Food', 'Recognition Failed', 'Food not confidently recognized'] else '' }}">
 
     <!-- Uploaded food image -->
     {% if image_filename %}

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 
@@ -49,6 +50,13 @@
             background: #f8f9fa;
         }
 
+        .privacy-note {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
     </style>
 
 </head>
@@ -60,9 +68,9 @@
     <h1>📷 AI Food Recognition</h1>
 
     <p>
-        Upload a food image and FreshGuard will try to identify it.
+        Upload a food image and FreshGuard will use
+        Gemini Vision AI to identify it.
     </p>
-
 
     {% if error %}
 
@@ -71,11 +79,6 @@
         </div>
 
     {% endif %}
-
-
-    <!-- ==================================================
-         IMAGE UPLOAD
-    ================================================== -->
 
     <form
         method="POST"
@@ -89,14 +92,19 @@
             required
         >
 
-        <br><br>
+        <p class="privacy-note">
+            Uploaded images are sent to Google Gemini
+            for AI recognition. Images submitted through
+            the free API may be used to improve Google's
+            products. Please avoid uploading personal
+            or sensitive images.
+        </p>
 
         <button type="submit">
             🤖 Recognize Food
         </button>
 
     </form>
-
 
     {% if image_path %}
 
@@ -109,12 +117,12 @@
             alt="Uploaded food"
             style="
                 max-width:400px;
+                width:100%;
                 border-radius:12px;
             "
         >
 
     {% endif %}
-
 
     {% if prediction %}
 
@@ -122,34 +130,7 @@
 
         <div class="result-box">
 
-            <h2>🤖 AI Prediction</h2>
-
-            <h3>
-                {{ prediction }}
-            </h3>
-
-
-            {% if confidence is not none %}
-
-                <p>
-                    Confidence:
-                    <strong>
-                        {{ "%.2f"|format(confidence) }}%
-                    </strong>
-                </p>
-
-            {% endif %}
-
-
-            <p>
-                ⚠️ This is an AI image-classification estimate.
-                It should not be treated as a definitive food-safety decision.
-            </p>
-
-
-            <!-- ==================================================
-                 ADD FOOD / CANCEL
-            ================================================== -->
+            <h2>🤖 AI Recognition Result</h2>
 
             {% if prediction not in [
                 "Unknown Food",
@@ -157,14 +138,44 @@
                 "Recognition Failed"
             ] %}
 
-                <div class="result-buttons">
+                <h3>{{ prediction }}</h3>
 
-                    <!-- ADD FOOD -->
+                <p>
+                    Identified using Gemini Vision AI.
+                    Please verify the food name before
+                    adding it to your inventory.
+                </p>
 
-                    <form
-                        method="GET"
-                        action="{{ url_for('add_food') }}"
-                    >
+            {% else %}
+
+                <h3>{{ prediction }}</h3>
+
+                <p>
+                    Unable to identify the food reliably.
+                    Try another image or enter the food
+                    name manually.
+                </p>
+
+            {% endif %}
+
+            <p>
+                ⚠️ AI recognition may be inaccurate.
+                It does not determine whether food
+                is safe to eat.
+            </p>
+
+            <div class="result-buttons">
+
+                <form
+                    method="GET"
+                    action="{{ url_for('add_food') }}"
+                >
+
+                    {% if prediction not in [
+                        "Unknown Food",
+                        "Food not confidently recognized",
+                        "Recognition Failed"
+                    ] %}
 
                         <input
                             type="hidden"
@@ -172,52 +183,53 @@
                             value="{{ prediction }}"
                         >
 
+                    {% endif %}
+
+                    {% if image_path %}
+
                         <input
                             type="hidden"
                             name="image_path"
                             value="uploads/{{ image_path.split('/')[-1] }}"
                         >
 
-                        <button
-                            type="submit"
-                            class="add-food-button"
-                        >
+                    {% endif %}
+
+                    <button
+                        type="submit"
+                        class="add-food-button"
+                    >
+
+                        {% if prediction not in [
+                            "Unknown Food",
+                            "Food not confidently recognized",
+                            "Recognition Failed"
+                        ] %}
+
                             ➕ Add Food
-                        </button>
 
-                    </form>
+                        {% else %}
 
+                            ✏️ Add Food Manually
 
-                    <!-- CANCEL -->
+                        {% endif %}
 
-                    <a
-                        href="{{ url_for('dashboard') }}"
-                        class="cancel-button"
-                    >
-                        ✖ Cancel
-                    </a>
+                    </button>
 
-                </div>
+                </form>
 
-            {% else %}
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="cancel-button"
+                >
+                    ✖ Cancel
+                </a>
 
-                <div class="result-buttons">
-
-                    <a
-                        href="{{ url_for('dashboard') }}"
-                        class="cancel-button"
-                    >
-                        ✖ Cancel
-                    </a>
-
-                </div>
-
-            {% endif %}
+            </div>
 
         </div>
 
     {% endif %}
-
 
     <br>
 

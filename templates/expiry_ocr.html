@@ -177,6 +177,13 @@
                 Upload a clear image of the food package
                 showing the expiry date.
             </p>
+            <p style="font-size:13px; color:#666; line-height:1.6;">
+    Expiry date extraction uses Tesseract OCR.
+    Food name identification uses Google Gemini.
+    Images sent to Google through the free API
+    may be used to improve Google's products.
+    Please avoid uploading personal or sensitive images.
+</p>
 
             <form
                 method="POST"
@@ -263,7 +270,7 @@
     <input
         type="hidden"
         name="food_name"
-        value="{{ food_name or '' }}"
+        value="{{ food_name if food_name and food_name not in ['Unknown Food', 'Recognition Failed', 'Food not confidently recognized'] else '' }}"
     >
 
     <input
